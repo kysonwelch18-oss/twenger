@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Twenger</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+    }
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: #000;
+      padding: 10px 20px;
+      color: white;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+    }
+    .logo img {
+      width: 40px;
+      margin-right: 10px;
+    }
+    .feed {
+      max-width: 600px;
+      margin: 20px auto;
+      background-color: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .post {
+      border-bottom: 1px solid #ddd;
+      padding: 10px 0;
+    }
+    .post:last-child {
+      border-bottom: none;
+    }
+    .new-post {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 20px;
+    }
+    .new-post input[type="text"] {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+    .new-post input[type="file"] {
+      margin-bottom: 10px;
+    }
+    .new-post button {
+      padding: 10px 20px;
+      border: none;
+      background-color: #00bcd4;
+      color: white;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+    .post img {
+      max-width: 100%;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="navbar">
+    <div class="logo">
+      <img src="Twenger_Logo.png" alt="Twenger Logo">
+      <h1>Twenger</h1>
+    </div>
+  </div>
+
+  <div class="feed">
+    <div class="new-post">
+      <input type="text" id="postInput" placeholder="What's happening?">
+      <input type="file" id="imageInput" accept="image/*">
+      <button onclick="addPost()">Post</button>
+    </div>
+    <div id="posts">
+      <!-- Posts will appear here -->
+    </div>
+  </div>
+
+  <script>
+    function addPost() {
+      const postInput = document.getElementById('postInput');
+      const imageInput = document.getElementById('imageInput');
+      const postText = postInput.value.trim();
+      const imageFile = imageInput.files[0];
+
+      if (postText !== '' || imageFile) {
+        const postsDiv = document.getElementById('posts');
+        const newPost = document.createElement('div');
+        newPost.className = 'post';
+
+        if (postText !== '') {
+          const textPara = document.createElement('p');
+          textPara.textContent = postText;
+          newPost.appendChild(textPara);
+        }
+
+        if (imageFile) {
+          const reader = new FileReader();
+          reader.onload = function(e) {
+            const img = document.createElement('img');
+            img.src = e.target.result;
+            newPost.appendChild(img);
+            postsDiv.prepend(newPost);
+          };
+          reader.readAsDataURL(imageFile);
+        } else {
+          postsDiv.prepend(newPost);
+        }
+
+        postInput.value = '';
+        imageInput.value = '';
+      }
+    }
+  </script>
+</body>
+</html>
